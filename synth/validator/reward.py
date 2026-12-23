@@ -461,7 +461,7 @@ def compute_prompt_scores(score_values: np.ndarray):
     # capped scores keeps the two cases properly separated — submit garbage and
     # you are capped and ranked last; miss the prompt and you are scored like
     # the 95th percentile of the miners who actually answered.
-    uncapped = score_values[(score_values != -1) & ~was_capped]
+    uncapped = score_values[(score_values != -1)]
     percentile95 = np.percentile(
         uncapped if uncapped.size else score_values[score_values != -1], 95
     )
